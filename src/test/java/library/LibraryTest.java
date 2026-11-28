@@ -70,6 +70,12 @@ class LibraryTest {
     void returningACopyNotOnLoanIsRefused() {
         assertThrows(IllegalStateException.class,
                 () -> library.returnCopy("C-001", DAY));
+    }  
+    @Test
+    void searchIgnoresCase() {
+        assertEquals(1, library.searchByTitle("software").size());
+        assertEquals(1, library.searchByTitle("ENGINEERING").size());
+        assertTrue(library.searchByTitle("zzz").isEmpty());
     }
 
     @Test
