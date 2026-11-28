@@ -63,6 +63,12 @@ public class Library {
         loan.close(today);
         copy.setAvailable(true);
         return loan;
+    }   
+    public List<Book> searchByTitle(String keyword) {
+        String k = keyword.toLowerCase();
+        return books.values().stream()
+                .filter(b -> b.getTitle().toLowerCase().contains(k))
+                .toList();
     }
 
     private long openLoansOf(String memberNumber) {
