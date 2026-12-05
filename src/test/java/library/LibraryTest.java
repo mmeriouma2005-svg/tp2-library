@@ -76,6 +76,11 @@ class LibraryTest {
         assertEquals(1, library.searchByTitle("software").size());
         assertEquals(1, library.searchByTitle("ENGINEERING").size());
         assertTrue(library.searchByTitle("zzz").isEmpty());
+    } 
+   @Test
+    void unknownMemberCannotLend() {
+        assertThrows(IllegalArgumentException.class,
+                () -> library.lend("M-99", "C-001", DAY));
     }
 
     @Test
