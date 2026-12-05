@@ -1,6 +1,6 @@
 package library;
 import java.util.Objects;
-
+// Modified by student 2
 public class Book {
     private final String isbn;
     private final String title;
